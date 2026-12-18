@@ -1,0 +1,18 @@
+{
+  "name": "quiz-room",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Realtime multiplayer AI quiz rooms for friends",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": { "node": ">=20" },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "openai": "^4.86.1",
+    "socket.io": "^4.8.1"
+  }
+}
