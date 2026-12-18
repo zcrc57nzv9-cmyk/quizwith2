@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b16" />
+  <title>QUIZ ROOM — играй с друзьями</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="QUIZ ROOM"><span class="brand-mark">Q</span><span>QUIZ<span class="brand-accent">ROOM</span></span></a>
+    <div class="top-tag"><span class="live-dot"></span> FRIENDS ONLINE</div>
+  </header>
+
+  <main class="shell">
+    <section id="homeView" class="view hero-view">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> THE SMARTER YOU PLAY</div>
+        <h1>Твоя тема.<br><span>Твоя команда.</span><br>Твоя победа.</h1>
+        <p class="hero-sub">Создайте свою викторину с ИИ и проверьте, кто из друзей знает больше.</p>
+      </div>
+      <div class="home-panel panel">
+        <div class="panel-glow"></div>
+        <div class="panel-heading"><span class="mini-icon">✦</span><div><h2>Начать игру</h2><p>Соберите друзей в одной комнате</p></div></div>
+        <label class="field-label" for="playerName">ТВОЁ ИМЯ</label>
+        <input id="playerName" class="input" maxlength="18" placeholder="Например, Алекс" autocomplete="nickname" />
+        <button id="createBtn" class="btn btn-primary btn-full"><span>＋</span> Создать комнату</button>
+        <div class="or-line"><span>или присоединиться</span></div>
+        <div class="join-row"><input id="roomCodeInput" class="input code-input" maxlength="5" placeholder="КОД" autocomplete="off" /><button id="joinBtn" class="btn btn-secondary">Войти <span>→</span></button></div>
+        <p class="micro-copy">2–10 игроков · Бесплатная комната · Один общий раунд</p>
+      </div>
+      <div class="feature-strip">
+        <div><span class="feature-icon">✧</span><span><b>Своя тема</b><small>ИИ создаст вопросы по твоей идее</small></span></div>
+        <div><span class="feature-icon">◷</span><span><b>Гонка со временем</b><small>10, 20 или 30 секунд на ответ</small></span></div>
+        <div><span class="feature-icon">♛</span><span><b>Один победитель</b><small>Счёт и таблица результатов</small></span></div>
+      </div>
+    </section>
+
+    <section id="lobbyView" class="view hidden">
+      <div class="section-top"><div><div class="eyebrow">GAME LOBBY</div><h1 class="page-title">Комната ожидания</h1></div><div class="room-code-chip"><small>КОД КОМНАТЫ</small><strong id="lobbyCode">-----</strong><button id="copyCodeBtn" title="Скопировать код">⧉</button></div></div>
+      <div class="lobby-grid">
+        <div class="panel settings-panel">
+          <div class="panel-heading"><span class="mini-icon">✦</span><div><h2>Создай свою викторину</h2><p>Опиши тему своими словами — ИИ подготовит вопросы</p></div></div>
+          <label class="field-label" for="topicInput">ТЕМА ИЛИ ИДЕЯ ВИКТОРИНЫ</label>
+          <textarea id="topicInput" class="input topic-input" maxlength="400" placeholder="Например: самые сложные и неожиданные факты о мире Minecraft. Вопросы должны быть для опытных игроков..."></textarea>
+          <div class="settings-row">
+            <div class="setting-block"><label class="field-label">ВРЕМЯ НА ОТВЕТ</label><div class="segmented" id="timeOptions"><button data-value="10">10 сек</button><button data-value="20" class="selected">20 сек</button><button data-value="30">30 сек</button></div></div>
+            <div class="setting-block"><label class="field-label">ВОПРОСОВ</label><div class="segmented count-segment" id="countOptions"><button data-value="5">5</button><button data-value="10" class="selected">10</button><button data-value="15">15</button><button data-value="20">20</button></div></div>
+          </div>
+          <button id="startBtn" class="btn btn-primary btn-full start-btn">✦ Создать вопросы и начать</button>
+          <p class="micro-copy host-hint" id="hostHint">Только создатель комнаты может менять настройки и запускать игру.</p>
+        </div>
+        <aside class="panel players-panel">
+          <div class="players-head"><div><h2>Игроки</h2><p><span id="playerCount">1</span> / 10 в комнате</p></div><span class="players-status"><i></i> ОЖИДАНИЕ</span></div>
+          <div id="playersList" class="players-list"></div>
+          <div class="invite-box"><div class="invite-icon">↗</div><div><b>Позови друзей</b><small>Отправь им код комнаты</small></div><button id="copyInviteBtn" class="copy-small">Копировать</button></div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="gameView" class="view hidden">
+      <div class="game-top"><div class="game-room"><span class="live-dot"></span> КОМНАТА <b id="gameCode">-----</b></div><div class="question-count" id="questionCount">ВОПРОС 1 / 10</div></div>
+      <div class="progress-track"><div id="progressBar" class="progress-fill"></div></div>
+      <div class="game-layout">
+        <div class="question-area">
+          <div class="question-meta"><span class="eyebrow">✦ ВРЕМЯ ПОКАЗАТЬ СЕБЯ</span><div class="timer" id="timer"><span>◷</span><b id="timerValue">20</b><small>сек</small></div></div>
+          <div id="questionText" class="question-text">Загружаем вопрос...</div>
+          <div id="answerOptions" class="answer-options"></div>
+          <div id="waitingPanel" class="waiting-panel hidden"><span class="waiting-spinner"></span><div><b>Ответ принят!</b><small>Ждём остальных игроков…</small></div><span id="waitingCount" class="waiting-count">1/2</span></div>
+          <div id="resultPanel" class="result-panel hidden"></div>
+          <button id="nextBtn" class="btn btn-primary btn-full hidden">Следующий вопрос <span>→</span></button>
+        </div>
+        <aside class="panel live-players"><h3>ИГРОКИ В КОМНАТЕ</h3><div id="gamePlayers"></div></aside>
+      </div>
+    </section>
+
+    <section id="finishedView" class="view hidden">
+      <div class="finish-card panel">
+        <div class="trophy">♛</div><div class="eyebrow">GAME COMPLETE</div><h1>Игра окончена!</h1><p class="finish-sub">Вот как распределились места в вашей компании.</p>
+        <div id="winnerBlock" class="winner-block"></div>
+        <div id="finalLeaderboard" class="leaderboard"></div>
+        <button id="backHomeBtn" class="btn btn-primary btn-full">На главную</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <div id="modal" class="modal hidden"><div class="modal-card"><div class="modal-symbol">✦</div><h3 id="modalTitle">Сообщение</h3><p id="modalText"></p><button id="modalClose" class="btn btn-primary btn-full">Понятно</button></div></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
